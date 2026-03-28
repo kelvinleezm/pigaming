@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pi Pulse Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="app">
+      <header class="hero card reveal">
+        <p class="eyebrow">Memory Playground</p>
+        <h1>Pi Pulse Trainer</h1>
+        <p class="subtitle">
+          Memorize digits of pi with chunk drills, speed quizzes, and streak tracking.
+        </p>
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <section class="card reveal" aria-label="mode controls">
+        <div class="tabs">
+          <button class="tab active" data-mode="learn">Learn</button>
+          <button class="tab" data-mode="quiz">Quiz</button>
+          <button class="tab" data-mode="challenge">Challenge</button>
+        </div>
+      </section>
+
+      <section class="card reveal" id="learn-panel">
+        <h2>Learn by Chunk</h2>
+        <p class="muted">Reveal 5-digit chunks and type them back before moving on.</p>
+        <div class="chunk-wrap">
+          <p class="mono chunk-label">Current chunk</p>
+          <p class="chunk" id="chunk-value">14159</p>
+          <button id="next-chunk" class="ghost">Next chunk</button>
+        </div>
+      </section>
+
+      <section class="card reveal hidden" id="quiz-panel">
+        <h2>Quick Quiz</h2>
+        <p class="muted">Type the next digits after <span class="mono">3.</span></p>
+        <form id="quiz-form">
+          <label class="mono" for="quiz-input">Your answer</label>
+          <input id="quiz-input" name="quiz-input" autocomplete="off" placeholder="e.g. 14159265" />
+          <button type="submit">Check</button>
+        </form>
+        <p id="quiz-feedback" class="feedback"></p>
+      </section>
+
+      <section class="card reveal hidden" id="challenge-panel">
+        <h2>60s Challenge</h2>
+        <p class="muted">How many correct sequential digits can you enter in one minute?</p>
+        <div class="challenge-grid">
+          <p>Time: <span id="time-left">60</span>s</p>
+          <p>Score: <span id="challenge-score">0</span></p>
+        </div>
+        <form id="challenge-form">
+          <label class="mono" for="challenge-input">Next digit</label>
+          <input id="challenge-input" maxlength="1" inputmode="numeric" placeholder="0-9" />
+          <button type="submit" id="challenge-start">Start</button>
+        </form>
+        <p id="challenge-feedback" class="feedback"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
